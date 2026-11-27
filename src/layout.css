@@ -1,0 +1,142 @@
+/* Layout: left sidebar (Things source list), near-invisible top bar, hairline between sidebar
+   and content, centred content column with generous whitespace, right sidebar as cards. */
+
+/* ---------- left sidebar ---------- */
+.left-sidebar-inner.as-container {
+  border-right: 1px solid var(--t3-hairline);
+}
+.left-sidebar-inner .sidebar-header-container,
+.left-sidebar-inner .sidebar-contents-container {
+  padding-inline: var(--t3-sidebar-padding-x);
+}
+.left-sidebar-inner .sidebar-contents-container {
+  gap: 16px; /* Things: no gap between rows, 16px between groups */
+}
+.left-sidebar-inner .sidebar-contents-container.is-scrolled {
+  border-top-color: var(--t3-hairline);
+}
+.left-sidebar-inner .sidebar-navigations {
+  gap: 0;
+}
+
+/* rows: navigation items, favourites, recents. Core dims every sidebar link to 80% opacity */
+.cp__sidebar-left-layout a {
+  color: var(--t3-text-secondary);
+  opacity: 1;
+}
+.left-sidebar-inner a.item,
+.left-sidebar-inner .sidebar-content-group-inner > .bd ul li > a:first-of-type {
+  height: var(--t3-sidebar-item-height);
+  border-radius: var(--t3-radius-sm);
+  font-size: var(--t3-sidebar-item-size);
+  font-weight: 500;
+  color: var(--t3-text-secondary);
+}
+.left-sidebar-inner a.item {
+  padding-left: 6px;
+}
+.left-sidebar-inner .sidebar-content-group-inner > .bd ul li > a:first-of-type {
+  padding-inline: 6px;
+}
+.left-sidebar-inner a.item:hover,
+.left-sidebar-inner .sidebar-content-group-inner > .bd ul li > a:first-of-type:hover {
+  background-color: var(--t3-bg-hover);
+}
+.left-sidebar-inner a.item.active,
+.left-sidebar-inner .sidebar-content-group-inner > .bd ul li > a:first-of-type[data-popup-active] {
+  background-color: var(--t3-bg-selected);
+  color: var(--t3-text-strong);
+}
+/* graph switcher: keep the thumb quiet */
+.left-sidebar-inner a.item > .thumb {
+  background-color: var(--t3-bg-hover);
+}
+.left-sidebar-inner .ui__icon {
+  color: var(--t3-text-muted);
+  opacity: 1;
+}
+.left-sidebar-inner a.item.active .ui__icon {
+  color: var(--t3-accent);
+}
+
+/* group headings (Navigations / Favorites / Recent): small, muted, no fill */
+.left-sidebar-inner .sidebar-content-group-inner > .hd {
+  height: 26px;
+  padding-inline: 6px;
+  color: var(--t3-text-muted);
+  background-color: transparent;
+}
+.left-sidebar-inner .sidebar-content-group-inner > .hd .wrap-th > strong,
+.left-sidebar-inner .sidebar-content-group-inner > .hd .wrap-th {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--t3-text-muted);
+  opacity: 1; /* core: .wrap-th at 50% */
+}
+.left-sidebar-inner .sidebar-content-group-inner > .hd:not(.non-collapsable):hover {
+  background-color: transparent;
+}
+
+/* ---------- top bar: no fill, no shadow, quiet icons ---------- */
+#head.cp__header {
+  background: transparent;
+  box-shadow: none;
+}
+.cp__header .ui__button.as-ghost,
+.cp__header .button {
+  color: var(--t3-text-muted);
+}
+.cp__header .ui__button.as-ghost:hover,
+.cp__header .button:hover {
+  color: var(--t3-text);
+  background-color: var(--t3-bg-hover);
+}
+
+/* ---------- content column ---------- */
+@media (min-width: 640px) {
+  #main-content-container {
+    padding-top: var(--t3-content-padding-top);
+    padding-left: var(--t3-content-padding-x);
+    padding-right: var(--t3-content-padding-x);
+  }
+}
+/* core keeps the page edge-to-edge for margin-less pages (graph, whiteboard-like views) */
+#main-content-container[data-is-margin-less-pages=true] {
+  padding-top: 0;
+}
+.cp__sidebar-main-content {
+  max-width: var(--t3-content-max-width);
+}
+.ls-wide-mode .cp__sidebar-main-content {
+  max-width: var(--ls-main-content-max-width-wide);
+}
+
+/* ---------- right sidebar: sidebar-grey canvas, each panel a white card ---------- */
+.cp__right-sidebar-inner,
+.cp__right-sidebar-topbar {
+  background-color: var(--t3-bg-sidebar);
+}
+.cp__right-sidebar .resizer {
+  border-left: 1px solid var(--t3-hairline);
+}
+.cp__right-sidebar-topbar .cp__right-sidebar-settings-btn {
+  background-color: transparent;
+  color: var(--t3-text-muted);
+  border-radius: var(--t3-radius-sm);
+}
+.cp__right-sidebar-topbar .cp__right-sidebar-settings-btn:hover {
+  background-color: var(--t3-bg-hover);
+  color: var(--t3-text);
+}
+.cp__right-sidebar .sidebar-item.color-level {
+  background-color: var(--t3-bg);
+  border-radius: var(--t3-radius-md);
+  box-shadow: 0 0 0 1px var(--t3-hairline), 0 1px 3px rgba(0, 0, 0, .04);
+}
+.cp__right-sidebar .sidebar-item .sidebar-item-header.color-level {
+  background-color: transparent;
+  border-bottom: 1px solid var(--t3-divider);
+}
+.cp__right-sidebar-inner .references-blocks-item {
+  background-color: var(--t3-bg-subtle);
+}

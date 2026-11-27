@@ -1,0 +1,183 @@
+/* References and metadata: tag pills, page references and their brackets, embeds, the property
+   panel, the date pills under a block (quiet grey, red when overdue). */
+
+/* ---------- tags ---------- */
+/* inline #tag in block text */
+a.tag,
+.block-body a.tag,
+.block-title-wrap a.tag {
+  display: inline-flex;
+  align-items: center;
+  height: 20px;
+  padding: 0 8px;
+  border-radius: var(--t3-radius-pill);
+  /* Things tags are quiet grey capsules; accent only on hover */
+  background-color: var(--t3-bg-subtle);
+  color: var(--t3-text-muted);
+  font-size: var(--t3-meta-size);
+  font-weight: 500;
+  line-height: 20px;
+  vertical-align: 1px;
+  opacity: 1;
+}
+a.tag:hover {
+  color: var(--t3-accent);
+  background-color: var(--t3-accent-soft);
+}
+/* tag chips at the right of a block: .block-tag > a.hash-symbol + a.tag. The chip is the pill. */
+.block-tag {
+  align-items: center;
+  height: 20px;
+  margin-top: 2px;
+  padding: 0 8px 0 7px;
+  border-radius: var(--t3-radius-pill);
+  background-color: var(--t3-bg-subtle);
+}
+.block-tag:hover {
+  background-color: var(--t3-accent-soft);
+  border-radius: var(--t3-radius-pill);
+}
+.block-tag:hover a.hash-symbol,
+.block-tag:hover a.tag {
+  color: var(--t3-accent);
+}
+.block-tag a.hash-symbol,
+.block-tag a.tag {
+  height: auto;
+  padding: 0;
+  background: none;
+  color: var(--t3-text-muted);
+  font-size: var(--t3-meta-size);
+  font-weight: 500;
+  line-height: 20px;
+  opacity: 1;
+}
+.block-tag a.hash-symbol {
+  font-weight: 400;
+  opacity: .7;
+}
+.block-tag a.hash-symbol:hover,
+.block-tag a.tag:hover {
+  background: none;
+  opacity: 1;
+}
+.block-tags {
+  gap: 4px;
+}
+/* core stacks a block's row (title above the tag chips) whenever the block is under 600px wide,
+   which a 760px column with the right sidebar open always is. Keep the row down to 360px. */
+.ls-block .block-row {
+  flex-direction: row;
+  gap: 4px;
+}
+@container (max-width: 360px) {
+  .ls-block .block-row { flex-direction: column; gap: 0; }
+}
+
+/* ---------- page references ---------- */
+.page-ref,
+.page-ref:hover {
+  color: var(--t3-accent);
+}
+.page-ref:hover {
+  color: var(--t3-accent-hover);
+}
+.page-reference {
+  border-radius: var(--t3-radius-xs);
+}
+.page-reference:hover {
+  background: var(--t3-accent-softer);
+}
+.page-reference .bracket {
+  color: var(--t3-text-faint);
+  opacity: 1;
+}
+.page-ref.broken {
+  color: var(--t3-red);
+  text-decoration-color: var(--t3-red);
+}
+
+/* ---------- embeds: a quiet inset card, no thick left bar ---------- */
+.ls-block.embed-block,
+.embed-page {
+  background-color: var(--t3-bg-subtle);
+  border-radius: var(--t3-radius-md);
+}
+.embed-page.in-sidebar {
+  background-color: var(--t3-bg-subtle);
+}
+
+/* ---------- property panel ---------- */
+.ls-properties-area .properties-panel {
+  border-radius: var(--t3-radius-md);
+}
+.ls-properties-area .properties-panel-header {
+  border-color: var(--t3-divider);
+  color: var(--t3-text-muted);
+}
+.ls-properties-area .property-key-panel,
+.ls-properties-area .property-key-inner,
+.ls-properties-area a.property-k,
+.ls-properties-area .property-key-panel a,
+.ls-properties-area .property-pair.property-panel-row a.property-k,
+.ls-properties-area .hidden-properties-toggle-key {
+  color: var(--t3-text-muted);
+}
+.ls-properties-area .property-key-panel .property-k:hover,
+.ls-properties-area .hidden-properties-toggle-key:hover {
+  color: var(--t3-text);
+}
+.ls-properties-area .property-value-inner {
+  color: var(--t3-text-secondary);
+}
+.property-value-container .jtrigger:focus-visible {
+  background-color: var(--t3-bg-hover);
+}
+
+/* ---------- date pills under a block (Deadline / Scheduled): quiet grey metadata ---------- */
+.positioned-properties.block-below .bottom-property-pill,
+.positioned-properties.block-below .bottom-property-control-btn,
+.positioned-properties.block-below .ls-new-property .jtrigger {
+  background-color: var(--t3-bg-subtle);
+  box-shadow: none;
+  color: var(--t3-text-muted);
+  font-size: var(--t3-meta-size);
+}
+/* core draws the pill outline with an inset shadow on :after */
+.positioned-properties.block-below .bottom-property-pill::after {
+  box-shadow: none;
+}
+.positioned-properties.block-below .bottom-property-pill-focusable:focus::after {
+  box-shadow: inset 0 0 0 1px var(--t3-accent);
+}
+.positioned-properties.block-below .bottom-property-pill .property-key-inner a,
+.positioned-properties.block-below .bottom-property-pill a.property-k {
+  color: var(--t3-text-muted);
+}
+.positioned-properties.block-below .bottom-property-content,
+.positioned-properties.block-below .bottom-property-content .page-ref,
+.positioned-properties.block-below .bottom-property-content .ls-datetime {
+  color: var(--t3-text-muted);
+  font-size: var(--t3-meta-size);
+}
+.positioned-properties.block-below .bottom-property-content .jtrigger:hover .page-ref {
+  color: var(--t3-text);
+}
+.positioned-properties.block-below .bottom-property-edit-icon {
+  color: var(--t3-text-faint);
+}
+
+/* overdue: red text on a faint red pill (core: yellow) */
+.overdue,
+.overdue :not(.ls-datetime) .page-ref,
+.overdue .page-ref,
+.positioned-properties.block-below .bottom-property-content .overdue .page-ref,
+.positioned-properties.block-below .bottom-property-content .overdue .ls-datetime {
+  color: var(--t3-red);
+}
+.positioned-properties.block-below .bottom-property-pill:has(.overdue) {
+  background-color: var(--t3-red-soft);
+}
+.positioned-properties.block-below .bottom-property-pill:has(.overdue) a.property-k {
+  color: var(--t3-red);
+}

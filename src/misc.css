@@ -1,0 +1,203 @@
+/* Everything else: bullets and indent guides (kept faint), block selection, inline code, code
+   blocks (CodeMirror 5: cm-s-lsradix and cm-s-solarized), classic and DB tables, query results,
+   the references section, highlights, scrollbars, and the graph view's controls. */
+
+/* ---------- bullets ---------- */
+.bullet-container:not(.typed-list) .bullet {
+  width: 5px;
+  height: 5px;
+  opacity: 1;
+  background-color: var(--t3-bullet);
+}
+/* core sets the hover colour with !important */
+.bullet-link-wrap:hover > .bullet-container:not(.typed-list) .bullet {
+  background-color: var(--t3-text-muted) !important; /* core uses !important here */
+}
+.bullet-link-wrap:hover > .bullet-container:not(.typed-list) {
+  background-color: var(--t3-bg-hover);
+}
+/* collapsed block: a soft ring around the dot instead of a grey disc */
+.bullet-container:not(.typed-list).bullet-closed {
+  background-color: var(--t3-bg-selected);
+}
+/* block icons used as bullets (e.g. the Task tag's icon on every task) stay quiet */
+.block-control-wrap.is-with-icon .bullet-container .ls-icon-color-wrap:not([style*="color:"]) .ui__icon {
+  color: var(--t3-text-faint);
+}
+.block-control .rotating-arrow {
+  color: var(--t3-text-faint);
+}
+
+/* ---------- indent guides: hairline, darker only under the hovered block ---------- */
+.block-children {
+  border-left-color: var(--t3-guideline) !important; /* core sets this with !important */
+}
+.ls-block:hover > .block-children-container > .block-children {
+  border-left-color: var(--t3-divider) !important; /* core sets this with !important */
+}
+.block-children-left-border:hover {
+  background-color: var(--t3-checkbox-border);
+  opacity: 1;
+}
+
+/* ---------- selected blocks ---------- */
+.block-highlight,
+.ls-block.selected {
+  background-color: var(--t3-bg-block-selected);
+  border-radius: var(--t3-radius-sm);
+}
+
+/* ---------- inline code ---------- */
+:not(pre) > code {
+  background-color: var(--t3-bg-subtle);
+  color: var(--t3-text);
+  font-family: var(--t3-font-mono);
+  font-size: .88em;
+  border-radius: var(--t3-radius-xs);
+  border: 1px solid var(--t3-border);
+}
+
+/* ---------- code blocks (CodeMirror 5) ---------- */
+.ls-code-editor-wrap {
+  border-radius: var(--t3-radius-md);
+  border: 1px solid var(--t3-border);
+}
+.ls-code-editor-wrap .CodeMirror,
+.ls-code-editor-wrap .CodeMirror.cm-s-lsradix,
+.ls-code-editor-wrap .CodeMirror.cm-s-solarized {
+  background-color: var(--t3-bg-subtle);
+  font-family: var(--t3-font-mono);
+  font-size: 13px;
+  line-height: 1.6;
+  box-shadow: none;
+}
+/* solarized's base text colour assumes its own cream / teal background */
+.ls-code-editor-wrap .CodeMirror.cm-s-solarized,
+.ls-code-editor-wrap .CodeMirror.cm-s-lsradix {
+  color: var(--t3-text-secondary);
+}
+.ls-code-editor-wrap .cm-s-solarized .CodeMirror-gutters,
+.ls-code-editor-wrap .cm-s-lsradix .CodeMirror-gutters {
+  background-color: transparent;
+  border-right: 1px solid var(--t3-divider);
+}
+.ls-code-editor-wrap .cm-s-solarized .CodeMirror-linenumber,
+.ls-code-editor-wrap .cm-s-lsradix .CodeMirror-linenumber {
+  color: var(--t3-text-faint);
+}
+.ls-code-editor-wrap .CodeMirror-cursor {
+  border-left-color: var(--t3-text);
+}
+.ls-code-editor-wrap .CodeMirror-selected,
+.ls-code-editor-wrap .CodeMirror-focused .CodeMirror-selected {
+  background: var(--t3-accent-soft);
+}
+.ls-code-editor-wrap .extensions__code-lang {
+  color: var(--t3-text-faint);
+}
+
+/* ---------- classic (markdown) tables and query tables: horizontal rules only ---------- */
+.classic-table,
+.query-table {
+  border-radius: 0;
+}
+.classic-table td, .classic-table th,
+.query-table td, .query-table th {
+  border-width: 0 0 1px;
+  border-color: var(--t3-divider);
+  padding: 6px 10px;
+}
+.classic-table th,
+.query-table th {
+  background-color: transparent;
+  color: var(--t3-text-muted);
+  font-weight: 600;
+  text-align: left;
+}
+.classic-table tr:nth-child(2n),
+.query-table tr:nth-child(2n) {
+  background-color: transparent;
+}
+.classic-table tr:hover,
+.query-table tr:hover {
+  background-color: var(--t3-bg-dim);
+}
+
+/* ---------- DB table view ---------- */
+.ls-table .ls-table-header-cell {
+  color: var(--t3-text-muted);
+  font-weight: 600;
+  border-color: var(--t3-divider);
+}
+.ls-table .ls-table-row {
+  border-color: var(--t3-divider);
+}
+.ls-table .ls-table-cell {
+  border-color: var(--t3-divider);
+}
+
+/* ---------- queries ---------- */
+.custom-query-page-result {
+  background-color: transparent;
+  padding: 0;
+}
+.query-title,
+.custom-query-title {
+  background: transparent;
+  color: var(--t3-text-strong);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+/* ---------- references section ---------- */
+.references-blocks-item {
+  background-color: transparent;
+  border-radius: var(--t3-radius-md);
+  padding: 8px 4px;
+}
+.cp__right-sidebar-inner .references-blocks-item {
+  background-color: transparent;
+}
+.references .foldable-title,
+.references-blocks-wrap .foldable-title {
+  color: var(--t3-text-muted);
+}
+
+/* ---------- ==highlight== ---------- */
+mark {
+  background-color: var(--t3-mark);
+  color: inherit;
+  border-radius: 3px;
+  padding: 0 2px;
+}
+
+/* ---------- horizontal rule ---------- */
+hr {
+  border-color: var(--t3-divider);
+}
+
+/* ---------- scrollbars: thin and faint ---------- */
+#main-content-container {
+  scrollbar-color: var(--t3-border) transparent;
+}
+#main-content-container::-webkit-scrollbar {
+  background-color: transparent;
+}
+.force-visible-scrollbar::-webkit-scrollbar-thumb {
+  background-color: var(--t3-border);
+  border-color: var(--t3-bg);
+}
+
+/* ---------- graph view: background and controls only (the canvas is pixi / WebGL) ---------- */
+#global-graph,
+.graph-root {
+  background-color: var(--t3-bg);
+}
+/* core outlines the toolbar buttons with currentColor (= body text): soften to the border colour */
+.graph-interaction-reset,
+.graph-settings-toggle,
+.graph-time-travel-toggle {
+  background-color: var(--t3-bg-elevated);
+  border-color: var(--t3-border);
+  color: var(--t3-text-muted);
+}

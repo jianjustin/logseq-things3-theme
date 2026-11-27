@@ -1,0 +1,11 @@
+{
+  "title": "Things3 Theme",
+  "description": "An unofficial, calm light & dark theme inspired by Things 3. For Logseq DB graphs only. Not affiliated with Cultured Code.",
+  "author": "jianjustin",
+  "repo": "jianjustin/logseq-things3-theme",
+  "icon": "icon.png",
+  "theme": true,
+  "web": true,
+  "supportsDB": true,
+  "supportsDBOnly": true
+}

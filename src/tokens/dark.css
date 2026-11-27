@@ -1,0 +1,70 @@
+/* Dark semantic tokens: overrides the light --t3-* set on html[data-theme="dark"].
+   Only values that differ from light are declared; type, spacing and radius are shared. */
+html[data-theme="dark"] {
+  /* ---- accent ---- */
+  --t3-accent-hsl: 217 79% 70%;
+  --t3-accent-hover: color-mix(in srgb, var(--t3-accent) 85%, #fff);
+  --t3-accent-soft: color-mix(in srgb, var(--t3-accent) 18%, transparent);
+  --t3-accent-softer: color-mix(in srgb, var(--t3-accent) 10%, transparent);
+  --t3-on-accent: #25262b; /* white on #78a6ef is only 2.5:1, so the check uses the page colour */
+
+  /* ---- backgrounds (Things: the sidebar is lighter than the content) ---- */
+  --t3-bg: #25262b;
+  --t3-bg-sidebar: #2a2b2f;
+  --t3-bg-elevated: #333439;
+  --t3-bg-dim: #222327;
+  --t3-bg-hover: #323337;
+  --t3-bg-selected: #3b3c40;
+  --t3-bg-subtle: #2e2f34;
+  --t3-bg-block-selected: #2f3a4f;
+  --t3-bg-menu-hover: #45464a; /* must be lighter than --t3-bg-elevated or the highlight vanishes */
+
+  /* ---- text ---- */
+  --t3-text: #e7e8eb;
+  --t3-text-strong: #ffffff;
+  --t3-text-secondary: #d7d7da;
+  --t3-text-muted: #a9aaae;
+  --t3-text-faint: #727377;
+
+  /* ---- semantic ---- */
+  --t3-red: #f0587a;
+  --t3-red-soft: color-mix(in srgb, var(--t3-red) 14%, transparent);
+  --t3-yellow: #f4d01b;
+  --t3-yellow-text: #f4d01b;
+  --t3-yellow-soft: rgba(244, 208, 27, .12);
+  --t3-orange: #e9973f;
+  --t3-green: #44cf6e;
+  --t3-purple: #a882ff;
+  --t3-badge: #d73257;
+  --t3-mark: rgba(244, 208, 27, .28);
+
+  /* ---- lines ---- */
+  --t3-divider: #45464a;
+  --t3-hairline: #222329;
+  --t3-border: #3d3e43;
+  --t3-checkbox-border: #6b6c70;
+  --t3-guideline: #2f3035;
+  --t3-bullet: #55565b;
+
+  /* ---- bare HSL channels ---- */
+  --t3-c-bg: 230 8% 16%;             /* #25262b */
+  --t3-c-bg-elevated: 230 6% 21%;    /* #333439 */
+  --t3-c-bg-sidebar: 228 6% 17%;     /* #2a2b2f */
+  --t3-c-bg-hover: 228 5% 21%;       /* #323337 */
+  --t3-c-bg-selected: 228 4% 24%;    /* #3b3c40 */
+  --t3-c-bg-subtle: 230 6% 19%;      /* #2e2f34 */
+  --t3-c-menu-hover: 228 3% 28%;     /* #45464a */
+  --t3-c-text: 225 9% 91%;           /* #e7e8eb */
+  --t3-c-text-secondary: 240 4% 85%; /* #d7d7da */
+  --t3-c-text-muted: 228 3% 67%;     /* #a9aaae */
+  --t3-c-divider: 228 3% 28%;        /* #45464a */
+  --t3-c-border: 230 5% 25%;         /* #3d3e43 */
+  --t3-c-red: 347 84% 64%;           /* #f0587a */
+  --t3-c-on-accent: 230 8% 16%;      /* #25262b */
+
+  /* ---- shadows ---- */
+  --t3-shadow-card: 0 0 0 1px rgba(255, 255, 255, .06), 0 2px 8px rgba(0, 0, 0, .35);
+  --t3-shadow-popup: 0 0 0 1px rgba(255, 255, 255, .07), 0 1px 2px rgba(0, 0, 0, .121), 0 3.4px 6.7px rgba(0, 0, 0, .179), 0 15px 30px rgba(0, 0, 0, .3);
+  --t3-shadow-modal: 0 0 0 1px rgba(255, 255, 255, .07), 0 1.8px 7.3px rgba(0, 0, 0, .071), 0 6.3px 24.7px rgba(0, 0, 0, .112), 0 30px 90px rgba(0, 0, 0, .2);
+  --t3-scrim: rgba(0, 0, 0, .45);
+}

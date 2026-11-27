@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <!-- Things3 Theme icon (original artwork, MIT): a short to-do list, first item done. -->
+  <rect x="8" y="8" width="240" height="240" rx="56" fill="#f6f6f8"/>
+  <rect x="8.5" y="8.5" width="239" height="239" rx="55.5" fill="none" stroke="#dfe3e9"/>
+
+  <!-- row 1: done -->
+  <rect x="52" y="62" width="36" height="36" rx="9" fill="#2f6fd6"/>
+  <path d="M61 80.5 L67.5 87 L79 73" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="104" y="74" width="100" height="12" rx="6" fill="#c9ccd3"/>
+
+  <!-- row 2: open -->
+  <rect x="54" y="112" width="32" height="32" rx="8" fill="none" stroke="#a6aab3" stroke-width="4"/>
+  <rect x="104" y="122" width="84" height="12" rx="6" fill="#c9ccd3"/>
+
+  <!-- row 3: open -->
+  <rect x="54" y="160" width="32" height="32" rx="8" fill="none" stroke="#a6aab3" stroke-width="4"/>
+  <rect x="104" y="170" width="64" height="12" rx="6" fill="#c9ccd3"/>
+</svg>

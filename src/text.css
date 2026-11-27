@@ -1,0 +1,128 @@
+/* Text: global size and leading, page and journal titles, H1–H6 (hairline under H1/H2), body,
+   links, blockquote, selection, and the editing block lifted into a Things-style card. */
+
+/* ---------- body text: small size, relaxed leading ---------- */
+html[data-theme][data-color] body {
+  letter-spacing: -0.003em;
+}
+.ls-block .block-content,
+.ls-block .editor-inner textarea {
+  line-height: var(--t3-line-height);
+}
+/* core's form reset gives textareas 1rem (16px): match the rendered 15px so editing does not reflow */
+.ls-block .editor-inner textarea {
+  font-size: var(--t3-text-size);
+}
+/* the DB page title is a block too: keep it out of the body size and leading */
+.ls-page-title-container .block-content,
+.ls-page-title-container .editor-inner textarea {
+  font-size: inherit;
+  line-height: inherit;
+}
+
+/* ---------- page title / journal title ---------- */
+.ls-page-title-container,
+h1.title {
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  color: var(--t3-text-strong);
+}
+.page.is-journals .ls-page-title-container {
+  font-size: var(--t3-journal-title-size);
+}
+/* Things puts the first row ~1 line under the title; core stacks gap-8 + mt-4 */
+.page-inner > .ls-page-blocks {
+  margin-top: 0;
+}
+
+/* ---------- headings (rendered h1…h6, and the editing textarea.hN) ---------- */
+.ls-block :is(h1, h2, h3, h4, h5, h6),
+.editor-inner .uniline-block:is(.h1, .h2, .h3, .h4, .h5, .h6) {
+  color: var(--t3-text-strong);
+  letter-spacing: -0.01em;
+}
+.editor-inner .h1.uniline-block, .ls-block h1 { font-size: 22px; line-height: 32px; min-height: 32px; font-weight: 700; }
+.editor-inner .h2.uniline-block, .ls-block h2 { font-size: 18px; line-height: 28px; min-height: 28px; font-weight: 700; }
+.editor-inner .h3.uniline-block, .ls-block h3 { font-size: 16px; line-height: 26px; min-height: 26px; font-weight: 600; }
+.editor-inner .h4.uniline-block, .ls-block h4,
+.editor-inner .h5.uniline-block, .ls-block h5,
+.editor-inner .h6.uniline-block, .ls-block h6 { font-size: var(--t3-text-size); line-height: inherit; min-height: 0; font-weight: 600; }
+.editor-inner .h6.uniline-block, .ls-block h6 { color: var(--t3-text-muted); }
+/* core: 24px-high textarea for h3–h6 */
+.editor-inner textarea.uniline-block:is(.h3, .h4, .h5, .h6) { line-height: inherit; min-height: 24px; }
+/* Things: group titles are bold with a 1px rule under them */
+.editor-inner .uniline-block:is(.h1, .h2),
+.ls-block :is(h1, h2) {
+  border-bottom-color: var(--t3-divider);
+  padding-bottom: 4px;
+}
+.editor-inner textarea.uniline-block:is(.h1, .h2) {
+  border-bottom-color: transparent;
+}
+/* re-centre the bullet / status icon on the smaller heading line boxes (core assumes 2rem/1.5rem) */
+.block-main-container:is(:has(textarea.h1), [data-has-heading="1"]) > .block-control-wrap,
+.block-main-container:is(:has(textarea.h1), [data-has-heading="1"]) .block-content-or-editor-wrap .positioned-properties {
+  top: 8px;
+}
+.block-main-container:is(:has(textarea.h2), [data-has-heading="2"]) > .block-control-wrap,
+.block-main-container:is(:has(textarea.h2), [data-has-heading="2"]) .block-content-or-editor-wrap .positioned-properties {
+  top: 6px;
+}
+.block-main-container:is(:has(textarea.h1), [data-has-heading="1"]) > .block-control-wrap.is-with-icon {
+  top: calc(4px + (32px - var(--ls-block-icon-size, 24px)) / 2);
+}
+.block-main-container:is(:has(textarea.h2), [data-has-heading="2"]) > .block-control-wrap.is-with-icon {
+  top: calc(4px + (28px - var(--ls-block-icon-size, 24px)) / 2);
+}
+
+/* ---------- emphasis, links ---------- */
+.ls-block b, .ls-block strong {
+  font-weight: 650;
+  color: var(--t3-text-strong);
+}
+a {
+  color: var(--t3-accent);
+}
+a:hover {
+  color: var(--t3-accent-hover);
+}
+a.external-link {
+  color: var(--t3-accent);
+  border-bottom: 1px solid var(--t3-accent-soft);
+}
+a.external-link:hover {
+  border-bottom-color: currentColor;
+}
+
+/* ---------- blockquote: thin left rule, secondary text, no fill ---------- */
+blockquote,
+.block-content-or-editor-wrap[data-node-type=quote] {
+  background-color: transparent;
+  border-left: 3px solid var(--t3-divider);
+  color: var(--t3-text-secondary);
+  font-size: inherit;
+  margin: 6px 0;
+  padding: 2px 14px;
+}
+
+/* ---------- the block being edited: a lifted card (Things' expanded to-do) ----------
+   .ls-block has no editing class, so match the row that holds the editor. Padding is cancelled by
+   equal negative margins so the text does not move; the page title row is left alone, and an
+   outer block is not lifted while a block embedded in it is being edited. */
+.ls-block > .block-main-container:not(.is-page-title-row):has(.editor-wrapper):not(:has(.ls-block .editor-wrapper)) {
+  position: relative;
+  z-index: 1;
+  margin: -6px -10px;
+  padding: 6px 10px;
+  background-color: var(--t3-bg-elevated);
+  border-radius: var(--t3-radius-md);
+  box-shadow: var(--t3-shadow-card);
+}
+.ls-block .editor-wrapper textarea {
+  background: transparent;
+  color: var(--t3-text);
+}
+.ls-block .editor-wrapper textarea::placeholder {
+  color: var(--t3-text-faint);
+}

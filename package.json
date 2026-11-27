@@ -1,0 +1,52 @@
+{
+  "name": "logseq-things3-theme",
+  "version": "0.1.0",
+  "description": "An unofficial, calm light and dark theme for Logseq DB graphs, inspired by Things 3. Not affiliated with Cultured Code.",
+  "author": "jianjustin",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jianjustin/logseq-things3-theme.git"
+  },
+  "homepage": "https://github.com/jianjustin/logseq-things3-theme#readme",
+  "bugs": {
+    "url": "https://github.com/jianjustin/logseq-things3-theme/issues"
+  },
+  "keywords": [
+    "logseq",
+    "logseq-plugin",
+    "logseq-theme",
+    "logseq-db",
+    "theme",
+    "light-theme",
+    "dark-theme",
+    "things3"
+  ],
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test",
+    "package": "sh tools/package.sh"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "logseq": {
+    "id": "logseq-things3-theme",
+    "title": "Things3 Theme",
+    "icon": "./assets/icon.png",
+    "themes": [
+      {
+        "name": "Things3 Light",
+        "url": "./themes/things3.css",
+        "description": "Unofficial Things 3-inspired theme for Logseq DB graphs (light)",
+        "mode": "light"
+      },
+      {
+        "name": "Things3 Dark",
+        "url": "./themes/things3.css",
+        "description": "Unofficial Things 3-inspired theme for Logseq DB graphs (dark)",
+        "mode": "dark"
+      }
+    ]
+  }
+}

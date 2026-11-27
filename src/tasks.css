@@ -1,0 +1,105 @@
+/* Tasks (DB status): the six status icons redrawn as Things-style rounded check boxes, faded text
+   for Done / Canceled rows, and semantic colours for the priority icons.
+   The icon is span.ui__icon.ls-icon-<Status> > svg inside the status property's trigger; the svg is
+   only made transparent, so the span keeps its size and the trigger keeps its click target. */
+
+:is(.ls-icon-Backlog, .ls-icon-Todo, .ls-icon-InProgress50, .ls-icon-InReview, .ls-icon-Done, .ls-icon-Cancelled).ui__icon {
+  position: relative;
+  color: var(--t3-checkbox-border);
+}
+:is(.ls-icon-Backlog, .ls-icon-Todo, .ls-icon-InProgress50, .ls-icon-InReview, .ls-icon-Done, .ls-icon-Cancelled).ui__icon > svg {
+  opacity: 0;
+}
+/* the box: 14px inside the 18px icon (inset scales for icons drawn at other sizes) */
+:is(.ls-icon-Backlog, .ls-icon-Todo, .ls-icon-InProgress50, .ls-icon-InReview, .ls-icon-Done, .ls-icon-Cancelled).ui__icon::before {
+  content: "";
+  position: absolute;
+  inset: 11%;
+  box-sizing: border-box;
+  border: 1.5px solid var(--t3-checkbox-border);
+  border-radius: var(--t3-radius-xs);
+  background: transparent;
+}
+/* the mark (check or cross) drawn with a mask so it takes any colour */
+:is(.ls-icon-Done, .ls-icon-Cancelled).ui__icon::after {
+  content: "";
+  position: absolute;
+  inset: 11%;
+  background-color: var(--t3-on-accent);
+  -webkit-mask: var(--t3-task-mark) center / 100% 100% no-repeat;
+  mask: var(--t3-task-mark) center / 100% 100% no-repeat;
+}
+.ls-icon-Done.ui__icon {
+  --t3-task-mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M3.6 7.2l2.3 2.3 4.5-4.9' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+.ls-icon-Cancelled.ui__icon {
+  --t3-task-mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M4.6 4.6l4.8 4.8M9.4 4.6l-4.8 4.8' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+
+/* Backlog: dashed outline (someday) */
+.ls-icon-Backlog.ui__icon::before {
+  border-style: dashed;
+}
+/* Doing: accent outline, left half filled */
+.ls-icon-InProgress50.ui__icon { color: var(--t3-accent); }
+.ls-icon-InProgress50.ui__icon::before {
+  border-color: var(--t3-accent);
+  background: linear-gradient(90deg, var(--t3-accent) 50%, transparent 50%);
+}
+/* In Review: orange outline with a centre dot */
+.ls-icon-InReview.ui__icon { color: var(--t3-orange); }
+.ls-icon-InReview.ui__icon::before {
+  border-color: var(--t3-orange);
+  background: radial-gradient(circle, var(--t3-orange) 0 2.2px, transparent 2.7px);
+}
+/* Done: filled accent box with a check */
+.ls-icon-Done.ui__icon { color: var(--t3-accent); }
+.ls-icon-Done.ui__icon::before {
+  border-color: var(--t3-accent);
+  background: var(--t3-accent);
+}
+/* Canceled: grey filled box with a white cross */
+.ls-icon-Cancelled.ui__icon::before {
+  border-color: var(--t3-checkbox-border);
+  background: var(--t3-checkbox-border);
+}
+.ls-icon-Cancelled.ui__icon::after {
+  background-color: #fff;
+}
+
+/* ---------- Done / Canceled rows: fade the task's own text only ----------
+   .block-left is a direct child of the row's .block-content-or-editor-wrap, so this never reaches
+   child blocks (they live in .block-children-container, outside the row). */
+.block-content-or-editor-wrap:has(> .block-left :is(.ls-icon-Done, .ls-icon-Cancelled)) > .block-content-or-editor-inner .block-content {
+  color: var(--t3-text-faint);
+}
+.block-content-or-editor-wrap:has(> .block-left :is(.ls-icon-Done, .ls-icon-Cancelled)) > .block-content-or-editor-inner .block-content :is(a, .page-ref, .bracket, b, strong) {
+  color: var(--t3-text-faint);
+}
+.block-content-or-editor-wrap:has(> .block-left .ls-icon-Cancelled) > .block-content-or-editor-inner .block-content .block-title-wrap {
+  text-decoration: line-through;
+  text-decoration-thickness: 1px;
+  text-decoration-color: var(--t3-text-faint);
+}
+
+/* ---------- priority: original icons, semantic colours ---------- */
+.ls-icon-color-wrap .ls-icon-priorityLvlUrgent, .positioned-properties .ls-icon-priorityLvlUrgent, .property-value-inner .ls-icon-priorityLvlUrgent {
+  color: var(--t3-red);
+}
+.ls-icon-color-wrap .ls-icon-priorityLvlHigh, .positioned-properties .ls-icon-priorityLvlHigh, .property-value-inner .ls-icon-priorityLvlHigh {
+  color: var(--t3-orange);
+}
+.ls-icon-color-wrap .ls-icon-priorityLvlMedium, .positioned-properties .ls-icon-priorityLvlMedium, .property-value-inner .ls-icon-priorityLvlMedium {
+  color: var(--t3-text-muted);
+  opacity: 1;
+}
+.ls-icon-color-wrap .ls-icon-priorityLvlLow, .positioned-properties .ls-icon-priorityLvlLow, .property-value-inner .ls-icon-priorityLvlLow {
+  color: var(--t3-text-faint);
+  opacity: 1;
+}
+
+/* markdown-style checkboxes, when a user enables them */
+.ui__checkbox[data-checked] {
+  background-color: var(--t3-accent);
+  border-color: var(--t3-accent);
+}

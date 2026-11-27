@@ -1,0 +1,228 @@
+/* Floating surfaces: search / command palette (cmdk), dropdown and context menus, popovers,
+   selects, tooltips, dialogs and the settings page, autocomplete lists, and the date picker.
+   Large radius, soft shadow, clean elevated background. */
+
+/* ---------- menu highlight colours ----------
+   Core re-declares --accent / --muted on the popup elements themselves (html .ui__… 0,1,1 and, for the
+   default accent in dark mode, html[data-theme=dark][data-color=logseq] .ui__… 0,4,1), so they are
+   re-declared here with equal specificity (html:root[...] adds the pseudo-class to reach 0,4,1). */
+html:root[data-theme][data-color] :is(.ui__context-menu-content, .ui__context-menu-sub-content, .ui__dropdown-menu-content, .ui__dropdown-menu-sub-content, .ui__popover-content, .ui__select-content) {
+  --accent: var(--t3-c-menu-hover);
+  --accent-foreground: var(--t3-c-text);
+  --muted: var(--t3-c-menu-hover);
+  --secondary-foreground: var(--t3-c-text);
+}
+html:root[data-theme][data-color] .ui__calendar {
+  --accent: var(--t3-c-menu-hover);
+  --accent-foreground: var(--t3-c-text);
+}
+
+/* ---------- menus, popovers, selects ---------- */
+.ui__popover-content,
+.ui__dropdown-menu-content,
+.ui__dropdown-menu-sub-content,
+.ui__context-menu-content,
+.ui__context-menu-sub-content,
+.ui__select-content,
+.ls-preview-popup,
+#custom-context-menu,
+.menu-links-outer,
+.menu-links-wrapper {
+  background-color: var(--t3-bg-elevated);
+  color: var(--t3-text);
+  border: 0;
+  border-radius: var(--t3-radius-lg);
+  box-shadow: var(--t3-shadow-popup);
+}
+/* with a non-default accent colour core paints these from html:not([data-color=logseq]) … (0,2,1) */
+html[data-theme][data-color] :is(.menu-links-outer, .menu-links-wrapper, .absolute-modal[data-modal-name]) {
+  background-color: var(--t3-bg-elevated);
+}
+/* the inner wrapper of a dropdown inside a card must not draw a second frame */
+.dropdown-wrapper .menu-links-wrapper {
+  box-shadow: none;
+}
+:is(.ui__dropdown-menu-item, .ui__dropdown-menu-checkbox-item, .ui__dropdown-menu-radio-item, .ui__dropdown-menu-sub-trigger,
+    .ui__context-menu-item, .ui__context-menu-checkbox-item, .ui__context-menu-radio-item, .ui__context-menu-sub-trigger, .ui__select-item) {
+  border-radius: var(--t3-radius-sm);
+}
+:is(.ui__dropdown-menu-item, .ui__dropdown-menu-checkbox-item, .ui__dropdown-menu-radio-item, .ui__dropdown-menu-sub-trigger,
+    .ui__context-menu-item, .ui__context-menu-checkbox-item, .ui__context-menu-radio-item, .ui__context-menu-sub-trigger, .ui__select-item)[data-highlighted],
+.ui__dropdown-menu-sub-trigger[data-open],
+.ui__context-menu-sub-trigger[data-open] {
+  background-color: var(--t3-bg-menu-hover);
+  color: var(--t3-text);
+}
+/* with a non-default accent colour core highlights focused items from html:not([data-color=logseq]) (0,3,1) */
+html[data-theme][data-color] :is(.ui__dropdown-menu-item:focus, .ui__dropdown-menu-item.is-active) {
+  background-color: var(--t3-bg-menu-hover);
+}
+.ui__dropdown-menu-separator,
+.ui__context-menu-separator,
+.ui__select-separator,
+.menu-separator {
+  background-color: var(--t3-divider);
+  border-color: var(--t3-divider);
+}
+.ui__dropdown-menu-label,
+.ui__context-menu-label {
+  color: var(--t3-text-muted);
+}
+
+/* legacy menu links (block context menu, page menu, slash and [[ autocomplete) */
+.menu-link {
+  color: var(--t3-text);
+  border-radius: var(--t3-radius-sm);
+}
+.menu-link:hover,
+.menu-link.chosen {
+  background-color: var(--t3-bg-menu-hover);
+  color: var(--t3-text);
+}
+/* core paints the chosen autocomplete row from #ui__ac-inner (1,1,0 / 1,2,0) */
+#ui__ac-inner .menu-link {
+  border-radius: var(--t3-radius-sm);
+}
+#ui__ac-inner .menu-link.chosen,
+#ui__ac-inner .menu-link:hover {
+  background-color: var(--t3-bg-menu-hover);
+}
+#ui__ac-inner .menu-link:not(.chosen):hover {
+  color: var(--t3-text);
+}
+.ui__ac-group-name {
+  color: var(--t3-text-muted);
+}
+/* filter / select lists: core dims the chosen row text from .cp__select-main (0,3,0) */
+.cp__select-main .menu-link.chosen,
+.cp__select-main .menu-link.chosen p {
+  background-color: var(--t3-bg-menu-hover);
+  color: var(--t3-text);
+}
+.cp__select-main .menu-link.chosen p {
+  background-color: transparent;
+}
+
+/* ---------- tooltip ---------- */
+.ui__tooltip-content {
+  background-color: var(--t3-bg-elevated);
+  color: var(--t3-text-secondary);
+  border: 0;
+  border-radius: var(--t3-radius-sm);
+  box-shadow: var(--t3-shadow-popup);
+  font-size: 12px;
+}
+
+/* ---------- dialogs ---------- */
+.ui__dialog-overlay {
+  background-color: var(--t3-scrim);
+}
+.ui__dialog-content {
+  background-color: var(--t3-bg-elevated);
+  color: var(--t3-text);
+  border: 0;
+  border-radius: var(--t3-radius-lg);
+  box-shadow: var(--t3-shadow-modal);
+}
+
+/* ---------- search / command palette ---------- */
+.ui__dialog-content.ls-dialog-cmdk {
+  overflow: hidden;
+}
+/* .search-results paints itself with an inline var(--lx-gray-02): redefine the variable in scope */
+.cp__cmdk {
+  --lx-gray-02: var(--t3-bg-elevated);
+  background-color: var(--t3-bg-elevated);
+}
+.cp__cmdk-input-row {
+  border-bottom: 1px solid var(--t3-divider);
+}
+.cp__cmdk-search-input {
+  background: transparent;
+  color: var(--t3-text);
+  font-size: 18px;
+  font-weight: 400;
+}
+.cp__cmdk-search-input::placeholder {
+  color: var(--t3-text-faint);
+}
+[data-cmdk-item] {
+  border-radius: var(--t3-radius-sm);
+}
+[data-cmdk-item][data-kb-highlighted],
+[data-cmdk-item][data-hoverable][data-highlighted]:hover {
+  background-color: var(--t3-bg-menu-hover);
+  box-shadow: none;
+}
+[data-cmdk-item][data-hoverable]:not([data-highlighted]):hover {
+  background-color: var(--t3-bg-hover);
+  box-shadow: none;
+}
+.cp__cmdk > .hints,
+html[data-theme][data-color] .cp__cmdk > .hints {
+  background-color: var(--t3-bg-subtle);
+  border-color: var(--t3-divider);
+  color: var(--t3-text-muted);
+}
+.ui__list-item-highlighted-span {
+  background-color: var(--t3-accent-soft);
+  color: inherit;
+}
+
+/* keycaps */
+.shui-shortcut-combo,
+.shui-shortcut-combo.shui-shortcut-glow {
+  background-color: var(--t3-bg);
+  border: 1px solid var(--t3-border);
+  border-radius: 5px;
+}
+.shui-shortcut-combo kbd.shui-shortcut-key {
+  color: var(--t3-text-muted);
+}
+
+/* ---------- settings ---------- */
+#settings aside {
+  background-color: var(--t3-bg-sidebar);
+}
+#settings aside li.active,
+#settings aside li.active a {
+  background-color: var(--t3-bg-selected);
+  color: var(--t3-text-strong);
+  border-radius: var(--t3-radius-sm);
+}
+#settings aside li:not(.active) a:hover {
+  background-color: var(--t3-bg-hover);
+  border-radius: var(--t3-radius-sm);
+}
+
+/* ---------- buttons and inputs inside surfaces ---------- */
+.ui__button.as-solid,
+.ui__button.as-secondary,
+.ui__button.as-outline,
+.ui__button.as-ghost {
+  border-radius: var(--t3-radius-sm);
+}
+.form-input,
+.ui__input,
+.ui__textarea {
+  border-radius: var(--t3-radius-sm);
+  border-color: var(--t3-border);
+  background-color: var(--t3-bg);
+}
+.form-input:focus,
+.ui__input:focus,
+.ui__textarea:focus {
+  border-color: var(--t3-accent);
+  box-shadow: 0 0 0 3px var(--t3-accent-soft);
+}
+
+/* ---------- date picker: today = yellow ring (Things' Today star colour) ---------- */
+.ui__calendar [role=gridcell] > button {
+  border-radius: 50%;
+}
+.ui__calendar [role=gridcell][data-today=true]:not([data-focused=true]):not([data-selected=true]) > button {
+  background-color: transparent;
+  color: var(--t3-text-strong);
+  font-weight: 700;
+  box-shadow: inset 0 0 0 1.5px var(--t3-yellow);
+}

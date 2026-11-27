@@ -1,0 +1,96 @@
+/* Light semantic tokens (--t3-*). The single source of colour, type, spacing, radius and shadow
+   values; see docs/design-tokens.md. Components never use literals, only these tokens.
+   Accent: change --t3-accent-hsl only, every accent shade below is derived from it. */
+:root {
+  /* ---- accent (bare "H S% L%" so shadcn's hsl(var(--primary)) can use it as-is) ---- */
+  --t3-accent-hsl: 217 67% 51%;
+  --t3-accent: hsl(var(--t3-accent-hsl));
+  --t3-accent-hover: color-mix(in srgb, var(--t3-accent) 88%, #000);
+  --t3-accent-soft: color-mix(in srgb, var(--t3-accent) 12%, transparent);
+  --t3-accent-softer: color-mix(in srgb, var(--t3-accent) 7%, transparent);
+  --t3-on-accent: #ffffff; /* check mark / text on a filled accent box */
+
+  /* ---- backgrounds ---- */
+  --t3-bg: #ffffff;
+  --t3-bg-sidebar: #f6f6f8;
+  --t3-bg-elevated: #ffffff;
+  --t3-bg-dim: #fafafc;
+  --t3-bg-hover: #ebedf1;
+  --t3-bg-selected: #dfe3e9;
+  --t3-bg-subtle: #f4f5f7;
+  --t3-bg-block-selected: #e4ecfb;
+  --t3-bg-menu-hover: #ebedf1; /* highlighted row in menus and the search list */
+
+  /* ---- text ---- */
+  --t3-text: #121214;
+  --t3-text-strong: #111215;
+  --t3-text-secondary: #37383b;
+  --t3-text-muted: #6e6e73;
+  --t3-text-faint: #a0a0a2;
+
+  /* ---- semantic ---- */
+  --t3-red: #d62a55;
+  --t3-red-soft: color-mix(in srgb, var(--t3-red) 10%, transparent);
+  --t3-yellow: #f4d018;
+  --t3-yellow-text: #8a6d00;
+  --t3-yellow-soft: #fdf6d3;
+  --t3-orange: #d96c00;
+  --t3-green: #0cb54f;
+  --t3-purple: #876be0;
+  --t3-badge: #ff4e77;
+  --t3-mark: #fff3b0; /* ==highlight==, a soft version of --t3-yellow */
+
+  /* ---- lines ---- */
+  --t3-divider: #e9e9eb;
+  --t3-hairline: #f0f0f2;
+  --t3-border: #e4e5e8;
+  --t3-checkbox-border: #c3c3c3;
+  --t3-guideline: #ededf0;
+  --t3-bullet: #c9cacd;
+
+  /* ---- bare HSL channel versions of the greys, for shadcn tokens (hsl(var(--x))) ---- */
+  --t3-c-bg: 0 0% 100%;              /* #ffffff */
+  --t3-c-bg-elevated: 0 0% 100%;     /* #ffffff */
+  --t3-c-bg-sidebar: 240 12% 97%;    /* #f6f6f8 */
+  --t3-c-bg-hover: 220 18% 93%;      /* #ebedf1 */
+  --t3-c-bg-selected: 216 19% 89%;   /* #dfe3e9 */
+  --t3-c-bg-subtle: 220 16% 96%;     /* #f4f5f7 */
+  --t3-c-menu-hover: 220 18% 93%;    /* #ebedf1 */
+  --t3-c-text: 240 5% 7%;            /* #121214 */
+  --t3-c-text-secondary: 225 4% 22%; /* #37383b */
+  --t3-c-text-muted: 240 2% 44%;     /* #6e6e73 */
+  --t3-c-divider: 240 5% 92%;        /* #e9e9eb */
+  --t3-c-border: 225 8% 90%;         /* #e4e5e8 */
+  --t3-c-red: 345 68% 50%;           /* #d62a55 */
+  --t3-c-on-accent: 0 0% 100%;
+
+  /* ---- type ---- */
+  --t3-font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+  --t3-font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --t3-text-size: 15px;
+  --t3-line-height: 1.65;
+  --t3-meta-size: 13px;
+  --t3-page-title-size: 30px;
+  --t3-journal-title-size: 26px;
+  --t3-sidebar-item-size: 14px;
+
+  /* ---- spacing ---- */
+  --t3-content-max-width: 760px;
+  --t3-content-padding-x: 48px;
+  --t3-content-padding-top: 56px;
+  --t3-sidebar-item-height: 26px;
+  --t3-sidebar-padding-x: 10px;
+
+  /* ---- radius ---- */
+  --t3-radius-xs: 4px;
+  --t3-radius-sm: 6px;
+  --t3-radius-md: 10px;
+  --t3-radius-lg: 12px;
+  --t3-radius-pill: 999px;
+
+  /* ---- shadows ---- */
+  --t3-shadow-card: 0 0 0 1px rgba(0, 0, 0, .06), 0 2px 6px rgba(0, 0, 0, .05), 0 8px 24px rgba(0, 0, 0, .06);
+  --t3-shadow-popup: 0 0 0 1px rgba(0, 0, 0, .05), 0 1px 2px rgba(0, 0, 0, .028), 0 3.4px 6.7px rgba(0, 0, 0, .042), 0 15px 30px rgba(0, 0, 0, .07);
+  --t3-shadow-modal: 0 0 0 1px rgba(0, 0, 0, .05), 0 1.8px 7.3px rgba(0, 0, 0, .071), 0 6.3px 24.7px rgba(0, 0, 0, .112), 0 30px 90px rgba(0, 0, 0, .2);
+  --t3-scrim: rgba(0, 0, 0, .18);
+}

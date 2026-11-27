@@ -1,0 +1,52 @@
+/* Dark mode: only what the dark --t3-* tokens cannot fix on their own, i.e. places where core
+   picks other colours under .dark / html[data-theme=dark] (often with the default accent,
+   html[data-theme=dark][data-color=logseq] …, 0,3,1 – 0,4,1). Selectors here match that weight. */
+
+/* right sidebar panels: core paints them --lx-gray-03 from html[data-theme=dark] … (0,3,1) */
+html[data-theme="dark"][data-color] .cp__right-sidebar .sidebar-item.color-level {
+  background-color: var(--t3-bg);
+}
+
+/* references: core fills each group with a grey card in dark mode */
+html[data-theme="dark"][data-color] .references-blocks-item,
+html[data-theme="dark"][data-color] .cp__right-sidebar-inner .references-blocks-item {
+  background-color: transparent;
+}
+
+/* ghost buttons (top bar, toolbars): core hovers them with an accent tint in dark mode */
+html[data-theme="dark"][data-color] .ui__button.as-ghost:hover {
+  background-color: var(--t3-bg-hover);
+}
+
+/* themes list, select lists */
+html[data-theme="dark"][data-color] :is(.cp__themes-installed .it.is-active, .cp__themes-installed .it:hover),
+.dark .cp__select-main .menu-link.chosen {
+  background-color: var(--t3-bg-menu-hover);
+  color: var(--t3-text);
+}
+.dark .cp__select-main .menu-link.chosen p {
+  background-color: transparent;
+  color: var(--t3-text);
+}
+
+/* search palette hint bar and input borders */
+html[data-theme="dark"][data-color] .cp__cmdk > .hints {
+  background-color: var(--t3-bg-subtle);
+  border-color: var(--t3-divider);
+}
+html[data-theme="dark"][data-color] .cp__cmdk :is(.border-gray-06, .border-gray-07) {
+  border-color: var(--t3-divider);
+  opacity: 1;
+}
+html[data-theme="dark"][data-color] .form-input {
+  border-color: var(--t3-border);
+}
+.dark .ui__list-item-highlighted-span {
+  background-color: var(--t3-accent-soft);
+}
+
+/* overdue dates: core switches them to a brighter yellow in dark mode (.overdue:is(.dark *)) */
+.dark .overdue,
+.dark .overdue :not(.ls-datetime) .page-ref {
+  color: var(--t3-red);
+}

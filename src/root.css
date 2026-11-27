@@ -1,0 +1,141 @@
+/* Global variable mapping: --t3-* tokens onto Logseq's three variable layers.
+   Core reads var(--lx-gray-NN, var(--ls-*, hsl(var(--shadcn)))), so all three are set.
+   Core defines --ls-* on html[data-theme=X][data-color=logseq] (0,2,1) and, for other accent
+   colours, on body; this selector pair matches or beats both. shadcn tokens are bare HSL. */
+html[data-theme][data-color],
+html[data-theme][data-color] body {
+  /* ---- font (core sets font-family !important from this variable only) ---- */
+  --ls-font-family: var(--t3-font);
+  --ls-page-text-size: var(--t3-text-size);
+  --ls-page-title-size: var(--t3-page-title-size);
+  --ls-main-content-max-width: calc(var(--t3-content-max-width) + 2 * var(--t3-content-padding-x));
+
+  /* ---- shadcn / Tailwind tokens (bare "H S% L%") ---- */
+  --background: var(--t3-c-bg);
+  --foreground: var(--t3-c-text);
+  --card: var(--t3-c-bg);
+  --card-foreground: var(--t3-c-text);
+  --popover: var(--t3-c-bg-elevated);
+  --popover-foreground: var(--t3-c-text);
+  --primary: var(--t3-accent-hsl);
+  --primary-foreground: var(--t3-c-on-accent);
+  --secondary: var(--t3-c-bg-hover);
+  --secondary-foreground: var(--t3-c-text);
+  --muted: var(--t3-c-bg-subtle);
+  --muted-foreground: var(--t3-c-text-muted);
+  --accent: var(--t3-c-bg-hover); /* shadcn "accent" is a hover fill, not the brand colour */
+  --accent-foreground: var(--t3-c-text);
+  --destructive: var(--t3-c-red);
+  --destructive-foreground: 0 0% 100%;
+  --border: var(--t3-c-border);
+  --input: var(--t3-c-border);
+  --ring: var(--t3-accent-hsl);
+  --radius: 8px; /* rounded-lg 8px, rounded-md 6px (= --t3-radius-sm), rounded-sm 4px */
+
+  /* ---- Logseq grey scale: first in every fallback chain ---- */
+  --lx-gray-01: var(--t3-bg);
+  --lx-gray-02: var(--t3-bg-sidebar);
+  --lx-gray-03: var(--t3-bg-subtle);
+  --lx-gray-04: var(--t3-bg-hover);
+  --lx-gray-05: var(--t3-divider);
+  --lx-gray-06: var(--t3-border);
+  --lx-gray-07: color-mix(in srgb, var(--t3-border) 50%, var(--t3-bullet));
+  --lx-gray-08: var(--t3-bullet);
+  --lx-gray-09: var(--t3-text-faint);
+  --lx-gray-10: color-mix(in srgb, var(--t3-text-faint) 50%, var(--t3-text-muted));
+  --lx-gray-11: var(--t3-text-muted);
+  --lx-gray-12: var(--t3-text);
+  --lx-gray-01-alpha: transparent;
+  --lx-gray-02-alpha: color-mix(in srgb, var(--t3-text) 2%, transparent);
+  --lx-gray-03-alpha: color-mix(in srgb, var(--t3-text) 4%, transparent);
+  --lx-gray-04-alpha: color-mix(in srgb, var(--t3-text) 7%, transparent);
+  --lx-gray-05-alpha: color-mix(in srgb, var(--t3-text) 10%, transparent);
+  --lx-gray-06-alpha: color-mix(in srgb, var(--t3-text) 13%, transparent);
+
+  /* ---- accent scale: every step derived from --t3-accent ---- */
+  --lx-accent-01: color-mix(in srgb, var(--t3-accent) 4%, var(--t3-bg));
+  --lx-accent-02: color-mix(in srgb, var(--t3-accent) 7%, var(--t3-bg));
+  --lx-accent-03: color-mix(in srgb, var(--t3-accent) 11%, var(--t3-bg));
+  --lx-accent-04: color-mix(in srgb, var(--t3-accent) 15%, var(--t3-bg));
+  --lx-accent-05: color-mix(in srgb, var(--t3-accent) 22%, var(--t3-bg));
+  --lx-accent-06: color-mix(in srgb, var(--t3-accent) 30%, var(--t3-bg));
+  --lx-accent-07: color-mix(in srgb, var(--t3-accent) 42%, var(--t3-bg));
+  --lx-accent-08: color-mix(in srgb, var(--t3-accent) 60%, var(--t3-bg));
+  --lx-accent-09: var(--t3-accent);
+  --lx-accent-10: var(--t3-accent-hover);
+  --lx-accent-11: var(--t3-accent);
+  --lx-accent-12: var(--t3-accent-hover);
+  --lx-accent-03-alpha: var(--t3-accent-softer);
+  --lx-accent-04-alpha: var(--t3-accent-soft);
+  --lx-accent-05-alpha: color-mix(in srgb, var(--t3-accent) 16%, transparent);
+  --lx-accent-06-alpha: color-mix(in srgb, var(--t3-accent) 22%, transparent);
+  --lx-accent-07-alpha: color-mix(in srgb, var(--t3-accent) 30%, transparent);
+
+  /* ---- classic --ls-* (read where no --lx-* comes first) ---- */
+  --ls-primary-background-color: var(--t3-bg);
+  --ls-secondary-background-color: var(--t3-bg-sidebar);
+  --ls-tertiary-background-color: var(--t3-bg-subtle);
+  --ls-quaternary-background-color: var(--t3-bg-hover);
+  --ls-primary-text-color: var(--t3-text);
+  --ls-secondary-text-color: var(--t3-text-muted);
+  --ls-title-text-color: var(--t3-text-strong);
+  --ls-link-text-color: var(--t3-accent);
+  --ls-link-text-hover-color: var(--t3-accent-hover);
+  --ls-link-ref-text-color: var(--t3-accent);
+  --ls-link-ref-text-hover-color: var(--t3-accent-hover);
+  --ls-block-ref-link-text-color: var(--t3-accent);
+  --ls-tag-text-color: var(--t3-accent);
+  --ls-tag-text-hover-color: var(--t3-accent-hover);
+  --ls-border-color: var(--t3-border);
+  --ls-secondary-border-color: var(--t3-divider);
+  --ls-tertiary-border-color: var(--t3-hairline);
+  --ls-guideline-color: var(--t3-guideline);
+  --ls-block-bullet-color: var(--t3-bullet);
+  --ls-block-bullet-border-color: var(--t3-bg-selected);
+  --ls-block-highlight-color: var(--t3-bg-block-selected);
+  --ls-selection-background-color: var(--t3-accent-soft);
+  --ls-selection-text-color: var(--t3-text);
+  --ls-page-inline-code-bg-color: var(--t3-bg-subtle);
+  --ls-page-inline-code-color: var(--t3-text);
+  --ls-page-blockquote-color: var(--t3-text-secondary);
+  --ls-page-blockquote-bg-color: transparent;
+  --ls-page-blockquote-border-color: var(--t3-divider);
+  --ls-page-mark-bg-color: var(--t3-mark);
+  --ls-page-mark-color: inherit;
+  --ls-a-chosen-bg: var(--t3-bg-hover);
+  --ls-menu-hover-color: var(--t3-bg-hover);
+  --ls-active-primary-color: var(--t3-accent);
+  --ls-active-secondary-color: var(--t3-accent-hover);
+  --ls-icon-color: var(--t3-text-muted);
+  --ls-scrollbar-foreground-color: var(--t3-border);
+  --ls-scrollbar-background-color: transparent;
+  --ls-cloze-text-color: var(--t3-accent);
+  --ls-head-text-color: var(--t3-text-muted);
+
+  /* nested .color-level surfaces (right sidebar, embeds); the logseq dark set uses teal 4–6 */
+  --color-level-1: var(--t3-bg-sidebar);
+  --color-level-2: var(--t3-bg-subtle);
+  --color-level-3: var(--t3-bg-hover);
+  --color-level-4: var(--t3-bg-selected);
+  --color-level-5: var(--t3-bg-hover);
+  --color-level-6: var(--t3-bg-subtle);
+}
+
+/* left sidebar background: core defines this variable on main.theme-container-inner itself */
+main.theme-container-inner { --left-sidebar-bg-color: var(--t3-bg-sidebar); }
+
+/* page canvas. Core hard-codes the dark html background (#161616, or #002b36 for the logseq
+   accent) on html[data-theme=dark] / html[data-theme=dark][data-color=logseq] */
+html[data-theme][data-color],
+html[data-theme][data-color] body {
+  background-color: var(--t3-bg);
+  color: var(--t3-text);
+}
+html[data-theme][data-color] body {
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--t3-accent-soft);
+  color: inherit;
+}
